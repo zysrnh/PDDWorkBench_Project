@@ -69,55 +69,106 @@
             transform-origin: top left;
             background-color: var(--if-navy);
             color: var(--if-white);
-            border: 6px solid var(--if-cyan);
-            box-shadow: 12px 12px 0 var(--if-blue);
+            border: 6px solid var(--if-white);
+            box-shadow: 12px 12px 0 var(--if-cyan);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 48px 56px;
+            padding: 0;
         }
         .cue-canvas.mode-light {
             background-color: var(--if-white);
             color: var(--if-navy);
-            border: 6px solid var(--if-navy);
+            border: 6px solid #050B16;
             box-shadow: 12px 12px 0 var(--if-blue);
         }
 
-        /* Flat 40px Technical Grid */
+        /* Flat 40px Technical Grid + Dot Halftone */
         .cue-grid-bg {
             position: absolute;
             inset: 0;
             pointer-events: none;
             background-image:
-                linear-gradient(to right, rgba(0, 212, 255, 0.07) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 212, 255, 0.07) 1px, transparent 1px);
-            background-size: 40px 40px;
+                radial-gradient(rgba(0, 212, 255, 0.16) 1.5px, transparent 1.5px),
+                linear-gradient(to right, #112240 1px, transparent 1px),
+                linear-gradient(to bottom, #112240 1px, transparent 1px);
+            background-size: 20px 20px, 40px 40px, 40px 40px;
         }
         .cue-canvas.mode-light .cue-grid-bg {
             background-image:
-                linear-gradient(to right, rgba(29, 78, 216, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(29, 78, 216, 0.08) 1px, transparent 1px);
+                radial-gradient(rgba(10, 25, 47, 0.12) 1.5px, transparent 1.5px),
+                linear-gradient(to right, rgba(148, 163, 184, 0.24) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+        }
+
+        /* Marquee Strips */
+        .cue-marquee {
+            height: 38px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            position: relative;
+            z-index: 15;
+            flex-shrink: 0;
+        }
+        .cue-marquee-top {
+            background: var(--if-blue);
+            color: var(--if-white);
+            border-bottom: 4px solid var(--if-white);
+        }
+        .cue-marquee-bot {
+            background: var(--if-cyan);
+            color: var(--if-navy);
+            border-top: 4px solid var(--if-white);
+        }
+        .cue-canvas.mode-light .cue-marquee-top {
+            background: var(--if-blue);
+            color: var(--if-white);
+            border-bottom: 4px solid #050B16;
+        }
+        .cue-canvas.mode-light .cue-marquee-bot {
+            background: var(--if-white);
+            color: var(--if-navy);
+            border-top: 4px solid #050B16;
+        }
+
+        .cue-inner {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 26px 56px 28px 56px;
+            position: relative;
+            z-index: 10;
+            min-height: 0;
         }
 
         /* Neubrutalist Top Bar */
         .cue-logo-strip {
             background: var(--if-white);
-            border: 3px solid var(--if-cyan);
-            box-shadow: 6px 6px 0 var(--if-blue);
-            padding: 10px 18px;
+            border: 4px solid var(--if-white);
+            box-shadow: 10px 10px 0 var(--if-blue);
+            padding: 9px 18px;
             display: inline-flex;
             align-items: center;
             gap: 14px;
         }
         .cue-canvas.mode-light .cue-logo-strip {
-            border-color: var(--if-navy);
-            box-shadow: 6px 6px 0 var(--if-blue);
+            border-color: #050B16;
+            box-shadow: 10px 10px 0 var(--if-cyan);
         }
         .cue-logo-item {
-            width: 52px;
-            height: 52px;
+            width: 50px;
+            height: 50px;
             background: #FFFFFF;
-            border: 2px solid var(--if-navy);
+            border: 3px solid var(--if-navy);
             padding: 4px;
             display: flex;
             align-items: center;
@@ -131,25 +182,26 @@
             display: block;
         }
         .cue-org-text {
-            border-left: 3px solid var(--if-navy);
+            border-left: 4px solid var(--if-navy);
             padding-left: 14px;
             color: var(--if-navy);
         }
         .cue-badge-right {
             background: var(--if-blue);
             color: var(--if-white);
-            border: 3px solid var(--if-cyan);
-            box-shadow: 6px 6px 0 var(--if-cyan);
+            border: 4px solid var(--if-white);
+            box-shadow: 10px 10px 0 var(--if-cyan);
             padding: 12px 24px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
             font-size: 20px;
             letter-spacing: 0.1em;
             text-transform: uppercase;
+            transform: rotate(2deg);
         }
         .cue-canvas.mode-light .cue-badge-right {
-            border-color: var(--if-navy);
-            box-shadow: 6px 6px 0 var(--if-navy);
+            border-color: #050B16;
+            box-shadow: 10px 10px 0 var(--if-cyan);
         }
 
         /* Hero Block */
@@ -157,83 +209,122 @@
             display: inline-block;
             background: var(--if-slate);
             color: var(--if-cyan);
-            border: 2px solid var(--if-cyan);
-            box-shadow: 4px 4px 0 var(--if-blue);
-            padding: 8px 20px;
+            border: 4px solid var(--if-white);
+            box-shadow: 10px 10px 0 var(--if-blue);
+            padding: 8px 22px;
             font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 18px;
-            letter-spacing: 0.18em;
+            font-weight: 900;
+            font-size: 17px;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
+            transform: rotate(-1.5deg);
         }
         .cue-canvas.mode-light .cue-eyebrow {
             background: var(--if-white);
-            color: var(--if-blue);
-            border-color: var(--if-navy);
-            box-shadow: 4px 4px 0 var(--if-cyan);
+            color: var(--if-navy);
+            border-color: #050B16;
+            box-shadow: 10px 10px 0 var(--if-cyan);
         }
         .cue-title-main {
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 124px;
-            line-height: 0.95;
-            letter-spacing: 0.04em;
+            font-size: 134px;
+            line-height: 0.94;
+            letter-spacing: -0.02em;
             color: var(--if-white);
-            text-shadow: 7px 7px 0 var(--if-blue);
+            -webkit-text-stroke: 4px #050B16;
+            paint-order: stroke fill;
+            text-shadow: 10px 10px 0 var(--if-blue);
             text-transform: uppercase;
-            margin: 18px 0 22px 0;
+            margin: 18px 0 18px 0;
+            max-width: 1280px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .cue-canvas.mode-light .cue-title-main {
             color: var(--if-navy);
-            text-shadow: 7px 7px 0 var(--if-cyan);
+            -webkit-text-stroke: 3px #050B16;
+            text-shadow: 10px 10px 0 var(--if-cyan);
         }
         .cue-theme-box {
             display: inline-block;
             background: var(--if-blue);
             color: var(--if-white);
-            border: 4px solid var(--if-white);
-            box-shadow: 8px 8px 0 var(--if-cyan);
-            padding: 16px 38px;
+            border: 5px solid var(--if-white);
+            box-shadow: 12px 12px 0 var(--if-cyan);
+            padding: 15px 40px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 48px;
-            letter-spacing: 0.06em;
+            font-size: 46px;
+            letter-spacing: 0.03em;
             text-transform: uppercase;
-            line-height: 1.1;
+            line-height: 1.08;
+            max-width: 1260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         .cue-canvas.mode-light .cue-theme-box {
-            border-color: var(--if-navy);
-            box-shadow: 8px 8px 0 var(--if-navy);
+            border-color: #050B16;
+            box-shadow: 12px 12px 0 #050B16;
         }
         .cue-subtitle {
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: 27px;
-            letter-spacing: 0.03em;
-            color: var(--if-cyan);
+            font-size: 26px;
+            letter-spacing: 0.02em;
+            color: var(--if-white);
             margin-top: 22px;
+            max-width: 1220px;
         }
         .cue-canvas.mode-light .cue-subtitle {
-            color: var(--if-blue);
+            color: var(--if-navy);
+        }
+        .cue-hl-cyan {
+            display: inline-block;
+            background: var(--if-cyan);
+            color: #0A192F;
+            border: 3px solid #0A192F;
+            padding: 1px 12px;
+            margin: 0 2px;
         }
 
-        /* Content Card */
-        .cue-card {
+        /* Layered Content Card */
+        .cue-card-stack {
+            position: relative;
             width: 100%;
             max-width: 1180px;
             margin: 0 auto;
+        }
+        .cue-card-back {
+            position: absolute;
+            inset: 0;
+            transform: translate(14px, 14px);
+            background: var(--if-blue);
+            border: 4px solid var(--if-white);
+            z-index: 0;
+        }
+        .cue-canvas.mode-light .cue-card-back {
+            background: var(--if-cyan);
+            border-color: #050B16;
+        }
+        .cue-card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
             background: var(--if-slate);
-            border: 4px solid var(--if-cyan);
-            box-shadow: 10px 10px 0 var(--if-blue);
+            border: 5px solid var(--if-white);
+            box-shadow: 10px 10px 0 var(--if-cyan);
         }
         .cue-canvas.mode-light .cue-card {
             background: var(--if-white);
-            border-color: var(--if-navy);
+            border-color: #050B16;
             box-shadow: 10px 10px 0 var(--if-blue);
         }
         .cue-card-bar {
             background: var(--if-navy);
-            border-bottom: 3px solid var(--if-cyan);
+            border-bottom: 4px solid var(--if-white);
             padding: 10px 20px;
             display: flex;
             align-items: center;
@@ -241,37 +332,52 @@
         }
         .cue-canvas.mode-light .cue-card-bar {
             background: var(--if-navy);
-            border-bottom-color: var(--if-navy);
+            border-bottom-color: #050B16;
         }
         .cue-card-body {
-            padding: 28px 42px;
+            padding: 24px 44px;
             text-align: center;
             font-family: 'Inter', sans-serif;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 29px;
-            line-height: 1.48;
+            line-height: 1.42;
             color: var(--if-white);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
         .cue-canvas.mode-light .cue-card-body {
             color: var(--if-navy);
         }
 
-        /* Bottom Metadata Strip */
+        /* Bottom Sticker Metadata */
         .cue-foot-pill {
             background: var(--if-slate);
-            border: 2px solid var(--if-blue);
-            color: var(--if-silver);
-            padding: 10px 18px;
+            border: 4px solid var(--if-white);
+            box-shadow: 10px 10px 0 var(--if-cyan);
+            color: var(--if-white);
+            padding: 10px 20px;
             font-family: 'Montserrat', sans-serif;
-            font-weight: 700;
+            font-weight: 900;
             font-size: 16px;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
+        .cue-foot-left { transform: rotate(-1.5deg); }
+        .cue-foot-right {
+            transform: rotate(1.5deg);
+            box-shadow: 10px 10px 0 var(--if-blue);
+        }
         .cue-canvas.mode-light .cue-foot-pill {
             background: var(--if-white);
-            border-color: var(--if-navy);
+            border-color: #050B16;
             color: var(--if-navy);
+            box-shadow: 10px 10px 0 var(--if-cyan);
+        }
+        .cue-canvas.mode-light .cue-foot-right {
+            box-shadow: 10px 10px 0 var(--if-blue);
         }
     </style>
 </head>
@@ -399,64 +505,88 @@
                 <div id="cueCanvas" class="cue-canvas">
                     <div class="cue-grid-bg" aria-hidden="true"></div>
 
-                    <!-- Corner Technical Brackets (Flat Neubrutalism) -->
-                    <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1500 1050" aria-hidden="true">
-                        <path d="M24 72 V24 H72" fill="none" stroke="#00D4FF" stroke-width="4" />
-                        <path d="M1428 24 H1476 V72" fill="none" stroke="#00D4FF" stroke-width="4" />
-                        <path d="M24 978 V1026 H72" fill="none" stroke="#00D4FF" stroke-width="4" />
-                        <path d="M1428 1026 H1476 V978" fill="none" stroke="#00D4FF" stroke-width="4" />
-                        <!-- Minimal AI Circuit Node Accents -->
-                        <path d="M56 260 H130 L160 290 H210" fill="none" stroke="#1D4ED8" stroke-width="3" />
-                        <rect x="210" y="284" width="12" height="12" fill="#00D4FF" />
-                        <path d="M1444 260 H1370 L1340 290 H1290" fill="none" stroke="#1D4ED8" stroke-width="3" />
-                        <rect x="1278" y="284" width="12" height="12" fill="#00D4FF" />
+                    <!-- Top Marquee Strip -->
+                    <div class="cue-marquee cue-marquee-top" aria-hidden="true">
+                        <span>IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS &nbsp;&#9733;&nbsp; AI ERA &nbsp;&#9733;&nbsp; IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS &nbsp;&#9733;&nbsp; AI ERA &nbsp;&#9733;&nbsp; IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS</span>
+                    </div>
+
+                    <!-- Thick Angular Circuit & Tech Markers (Flat Neubrutalism) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-[2]" viewBox="0 0 1500 1050" aria-hidden="true">
+                        <!-- Thick 90-deg circuit traces -->
+                        <path d="M36 270 H136 L176 310 H248" fill="none" stroke="#1D4ED8" stroke-width="5" />
+                        <rect x="248" y="301" width="18" height="18" fill="#00D4FF" stroke="#0A192F" stroke-width="3" />
+                        <path d="M1464 270 H1364 L1324 310 H1252" fill="none" stroke="#1D4ED8" stroke-width="5" />
+                        <rect x="1234" y="301" width="18" height="18" fill="#00D4FF" stroke="#0A192F" stroke-width="3" />
+                        <path d="M36 600 H110 V650 H156" fill="none" stroke="#00D4FF" stroke-width="4" />
+                        <path d="M1464 600 H1390 V650 H1344" fill="none" stroke="#00D4FF" stroke-width="4" />
+                        <!-- Plus signs (+) & geometric markers -->
+                        <path d="M96 198 V226 M82 212 H110" stroke="#00D4FF" stroke-width="5" />
+                        <path d="M1404 198 V226 M1390 212 H1418" stroke="#00D4FF" stroke-width="5" />
+                        <path d="M112 520 V544 M100 532 H124" stroke="#94A3B8" stroke-width="4" />
+                        <path d="M1388 520 V544 M1376 532 H1400" stroke="#94A3B8" stroke-width="4" />
+                        <!-- Sharp Arrows -->
+                        <path d="M180 418 H222 M206 404 L222 418 L206 432" fill="none" stroke="#00D4FF" stroke-width="5" />
+                        <path d="M1320 418 H1278 M1294 404 L1278 418 L1294 432" fill="none" stroke="#00D4FF" stroke-width="5" />
+                        <!-- Small accent squares -->
+                        <rect x="78" y="456" width="14" height="14" fill="#1D4ED8" />
+                        <rect x="1408" y="456" width="14" height="14" fill="#1D4ED8" />
                     </svg>
 
-                    <!-- Top Bar -->
-                    <div class="relative z-10 flex items-center justify-between">
-                        <div class="cue-logo-strip">
-                            <div class="cue-logo-item"><img id="imgHima" src="assets/logo-hima.png" alt="HIMA IF" /></div>
-                            <div class="cue-logo-item"><img id="imgKabinet" src="assets/akaab.jpeg" alt="Kabinet Aksara Nirmana" /></div>
-                            <div class="cue-logo-item"><img id="imgLpkia" src="assets/logo-lpkia.jpg" alt="IDE LPKIA" /></div>
-                            <div class="cue-org-text">
-                                <div class="font-head font-black text-[17px] leading-tight tracking-wide">HIMA INFORMATIKA</div>
-                                <div class="font-head font-bold text-[12px] tracking-[0.2em] text-[#1D4ED8]">IDE LPKIA</div>
-                            </div>
-                        </div>
-
-                        <div id="outBadge" class="cue-badge-right">CUE CARD • MC</div>
-                    </div>
-
-                    <!-- Center Hero -->
-                    <div class="relative z-10 flex flex-col items-center text-center my-auto py-4">
-                        <div id="outEyebrow" class="cue-eyebrow">PRODI TEKNIK INFORMATIKA</div>
-                        <h1 id="outTitle" class="cue-title-main">IF DAY</h1>
-                        <div id="outTheme" class="cue-theme-box">TECH-DRIVEN BUSINESS</div>
-                        <p id="outSubtitle" class="cue-subtitle">Building Adaptive &amp; Innovative Talents in the AI Era</p>
-                    </div>
-
-                    <!-- Bottom Content Card + Footer -->
-                    <div class="relative z-10 space-y-6">
-                        <div class="cue-card">
-                            <div class="cue-card-bar">
-                                <div class="flex items-center gap-2">
-                                    <span class="w-3.5 h-3.5 bg-[#00D4FF] inline-block border border-[#F8FAFC]"></span>
-                                    <span class="w-3.5 h-3.5 bg-[#1D4ED8] inline-block border border-[#F8FAFC]"></span>
-                                    <span class="w-3.5 h-3.5 bg-[#F8FAFC] inline-block"></span>
+                    <div class="cue-inner">
+                        <!-- Top Bar -->
+                        <div class="flex items-center justify-between">
+                            <div class="cue-logo-strip">
+                                <div class="cue-logo-item"><img id="imgHima" src="assets/logo-hima.png" alt="HIMA IF" /></div>
+                                <div class="cue-logo-item"><img id="imgKabinet" src="assets/akaab.jpeg" alt="Kabinet Aksara Nirmana" /></div>
+                                <div class="cue-logo-item"><img id="imgLpkia" src="assets/logo-lpkia.jpg" alt="IDE LPKIA" /></div>
+                                <div class="cue-org-text">
+                                    <div class="font-head font-black text-[17px] leading-tight tracking-wide">HIMA INFORMATIKA</div>
+                                    <div class="font-head font-bold text-[12px] tracking-[0.2em] text-[#1D4ED8]">IDE LPKIA</div>
                                 </div>
-                                <span id="outCardBar" class="font-head font-extrabold text-[13px] tracking-[0.18em] text-[#00D4FF] uppercase">
-                                    TAGLINE // IF DAY 2026
-                                </span>
                             </div>
-                            <div id="outBody" class="cue-card-body">
-                                Membangun Talenta Adaptif dan Inovatif melalui Sinergi Teknologi dan Bisnis di Era AI
-                            </div>
+
+                            <div id="outBadge" class="cue-badge-right">CUE CARD • MC</div>
                         </div>
 
-                        <div class="flex items-center justify-between max-w-[1180px] mx-auto">
-                            <div id="outFootLeft" class="cue-foot-pill">19 JANUARI • GSG IDE LPKIA</div>
-                            <div id="outFootRight" class="cue-foot-pill">DIVISI PDD • HMIF LPKIA</div>
+                        <!-- Center Hero -->
+                        <div class="flex flex-col items-center text-center my-auto py-2">
+                            <div id="outEyebrow" class="cue-eyebrow">PRODI TEKNIK INFORMATIKA</div>
+                            <h1 id="outTitle" class="cue-title-main">IF DAY</h1>
+                            <div id="outTheme" class="cue-theme-box">TECH-DRIVEN BUSINESS</div>
+                            <p id="outSubtitle" class="cue-subtitle">Building Adaptive &amp; Innovative Talents in the <span class="cue-hl-cyan">AI Era</span></p>
                         </div>
+
+                        <!-- Bottom Layered Content Card + Sticker Footer -->
+                        <div class="space-y-6">
+                            <div class="cue-card-stack">
+                                <div class="cue-card-back" aria-hidden="true"></div>
+                                <div class="cue-card">
+                                    <div class="cue-card-bar">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-4 h-4 bg-[#00D4FF] inline-block border-2 border-[#F8FAFC]"></span>
+                                            <span class="w-4 h-4 bg-[#1D4ED8] inline-block border-2 border-[#F8FAFC]"></span>
+                                            <span class="w-4 h-4 bg-[#F8FAFC] inline-block"></span>
+                                        </div>
+                                        <span id="outCardBar" class="font-head font-extrabold text-[13px] tracking-[0.18em] text-[#00D4FF] uppercase">
+                                            TAGLINE // IF DAY 2026
+                                        </span>
+                                    </div>
+                                    <div id="outBody" class="cue-card-body">
+                                        Membangun Talenta Adaptif dan Inovatif melalui Sinergi Teknologi dan Bisnis di Era AI
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between max-w-[1180px] mx-auto pt-2">
+                                <div id="outFootLeft" class="cue-foot-pill cue-foot-left">19 JANUARI • GSG IDE LPKIA</div>
+                                <div id="outFootRight" class="cue-foot-pill cue-foot-right">DIVISI PDD • HMIF LPKIA</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Marquee Strip -->
+                    <div class="cue-marquee cue-marquee-bot" aria-hidden="true">
+                        <span>IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS &nbsp;&#9733;&nbsp; AI ERA &nbsp;&#9733;&nbsp; IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS &nbsp;&#9733;&nbsp; AI ERA &nbsp;&#9733;&nbsp; IF DAY 2026 &nbsp;&#9733;&nbsp; TECH-DRIVEN BUSINESS</span>
                     </div>
                 </div>
             </div>
@@ -494,15 +624,44 @@
             };
         }
 
+        function escapeHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function fitTextSize(text, fontSpec, maxW, basePx, minPx) {
+            const c = document.createElement('canvas').getContext('2d');
+            let fs = basePx;
+            while (fs > minPx) {
+                c.font = fontSpec.replace('{FS}', fs);
+                if (c.measureText(text).width <= maxW) break;
+                fs -= 2;
+            }
+            return fs;
+        }
+
         function syncDom() {
             const v = getValues();
             document.getElementById('outBadge').textContent = v.badge;
             document.getElementById('outEyebrow').textContent = v.eyebrow;
-            document.getElementById('outTitle').textContent = v.title;
-            document.getElementById('outTheme').textContent = v.theme;
-            document.getElementById('outSubtitle').textContent = v.subtitle;
+
+            const titleEl = document.getElementById('outTitle');
+            titleEl.textContent = v.title;
+            titleEl.style.fontSize = `${fitTextSize(v.title.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1240, 134, 62)}px`;
+
+            const themeEl = document.getElementById('outTheme');
+            themeEl.textContent = v.theme;
+            themeEl.style.fontSize = `${fitTextSize(v.theme.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1160, 46, 24)}px`;
+
+            const subEl = document.getElementById('outSubtitle');
+            const subHtml = escapeHtml(v.subtitle).replace(/(AI Era)/gi, '<span class="cue-hl-cyan">$1</span>');
+            subEl.innerHTML = subHtml;
+            subEl.style.fontSize = `${fitTextSize(v.subtitle, '800 {FS}px "Montserrat", sans-serif', 1180, 26, 16)}px`;
+
             document.getElementById('outCardBar').textContent = v.cardBar;
-            document.getElementById('outBody').textContent = v.body;
+            const bodyEl = document.getElementById('outBody');
+            bodyEl.textContent = v.body;
+            bodyEl.style.fontSize = v.body.length > 130 ? '24px' : (v.body.length > 95 ? '26px' : '29px');
+
             document.getElementById('outFootLeft').textContent = v.footLeft;
             document.getElementById('outFootRight').textContent = v.footRight;
         }
@@ -615,7 +774,7 @@
 
         async function renderCueCardDataUrl(format = 'png') {
             if (document.fonts && document.fonts.ready) await document.fonts.ready;
-            const W = 1500, H = 1050, SCALE = 2;
+            const W = 1500, H = 1050, SCALE = 1;
             const canvas = document.createElement('canvas');
             canvas.width = W * SCALE;
             canvas.height = H * SCALE;
@@ -627,26 +786,30 @@
             const isLight = cardMode === 'light';
             const P = isLight
                 ? {
-                    bg: '#F8FAFC', border: '#0A192F', grid: 'rgba(29, 78, 216, 0.08)',
-                    logoBorder: '#0A192F', logoShd: '#1D4ED8',
-                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#0A192F', badgeShd: '#0A192F',
-                    eyebrowBg: '#F8FAFC', eyebrowTxt: '#1D4ED8', eyebrowBorder: '#0A192F', eyebrowShd: '#00D4FF',
-                    titleTxt: '#0A192F', titleShd: '#00D4FF',
-                    themeBg: '#1D4ED8', themeTxt: '#F8FAFC', themeBorder: '#0A192F', themeShd: '#0A192F',
-                    subTxt: '#1D4ED8',
-                    cardBg: '#F8FAFC', cardBorder: '#0A192F', cardShd: '#1D4ED8', cardTxt: '#0A192F',
-                    footBg: '#F8FAFC', footBorder: '#0A192F', footTxt: '#0A192F'
+                    bg: '#F8FAFC', border: '#050B16', grid: 'rgba(148, 163, 184, 0.24)', dot: 'rgba(10, 25, 47, 0.12)',
+                    marqTopBg: '#1D4ED8', marqTopTxt: '#F8FAFC', marqBotBg: '#F8FAFC', marqBotTxt: '#0A192F',
+                    logoBorder: '#050B16', logoShd: '#00D4FF',
+                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#050B16', badgeShd: '#00D4FF',
+                    eyebrowBg: '#F8FAFC', eyebrowTxt: '#0A192F', eyebrowBorder: '#050B16', eyebrowShd: '#00D4FF',
+                    titleTxt: '#0A192F', titleStroke: '#050B16', titleShd: '#00D4FF',
+                    themeBg: '#1D4ED8', themeTxt: '#F8FAFC', themeBorder: '#050B16', themeShd: '#050B16',
+                    subTxt: '#0A192F',
+                    cardBackBg: '#00D4FF', cardBackBorder: '#050B16',
+                    cardBg: '#F8FAFC', cardBorder: '#050B16', cardShd: '#1D4ED8', cardTxt: '#0A192F',
+                    footBg: '#F8FAFC', footBorder: '#050B16', footTxt: '#0A192F'
                 }
                 : {
-                    bg: '#0A192F', border: '#00D4FF', grid: 'rgba(0, 212, 255, 0.07)',
-                    logoBorder: '#00D4FF', logoShd: '#1D4ED8',
-                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#00D4FF', badgeShd: '#00D4FF',
-                    eyebrowBg: '#112240', eyebrowTxt: '#00D4FF', eyebrowBorder: '#00D4FF', eyebrowShd: '#1D4ED8',
-                    titleTxt: '#F8FAFC', titleShd: '#1D4ED8',
+                    bg: '#0A192F', border: '#F8FAFC', grid: '#112240', dot: 'rgba(0, 212, 255, 0.16)',
+                    marqTopBg: '#1D4ED8', marqTopTxt: '#F8FAFC', marqBotBg: '#00D4FF', marqBotTxt: '#0A192F',
+                    logoBorder: '#F8FAFC', logoShd: '#1D4ED8',
+                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#F8FAFC', badgeShd: '#00D4FF',
+                    eyebrowBg: '#112240', eyebrowTxt: '#00D4FF', eyebrowBorder: '#F8FAFC', eyebrowShd: '#1D4ED8',
+                    titleTxt: '#F8FAFC', titleStroke: '#050B16', titleShd: '#1D4ED8',
                     themeBg: '#1D4ED8', themeTxt: '#F8FAFC', themeBorder: '#F8FAFC', themeShd: '#00D4FF',
-                    subTxt: '#00D4FF',
-                    cardBg: '#112240', cardBorder: '#00D4FF', cardShd: '#1D4ED8', cardTxt: '#F8FAFC',
-                    footBg: '#112240', footBorder: '#1D4ED8', footTxt: '#94A3B8'
+                    subTxt: '#F8FAFC',
+                    cardBackBg: '#1D4ED8', cardBackBorder: '#F8FAFC',
+                    cardBg: '#112240', cardBorder: '#F8FAFC', cardShd: '#00D4FF', cardTxt: '#F8FAFC',
+                    footBg: '#112240', footBorder: '#F8FAFC', footTxt: '#F8FAFC'
                 };
 
             const v = getValues();
@@ -656,7 +819,7 @@
                 loadImg('assets/logo-lpkia.jpg')
             ]);
 
-            // 1. Background & Grid
+            // 1. Background, Grid 40px & Dot Halftone 20px
             ctx.fillStyle = P.bg;
             ctx.fillRect(0, 0, W, H);
             ctx.strokeStyle = P.grid;
@@ -667,129 +830,227 @@
             for (let gy = 40; gy < H; gy += 40) {
                 ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
             }
-            // Outer Frame
+            ctx.fillStyle = P.dot;
+            for (let dx = 10; dx < W; dx += 20) {
+                for (let dy = 10; dy < H; dy += 20) {
+                    ctx.fillRect(dx - 1, dy - 1, 2, 2);
+                }
+            }
+
+            // 2. Thick Angular Circuit Lines & Geometric Markers
+            ctx.strokeStyle = '#1D4ED8';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(36, 270); ctx.lineTo(136, 270); ctx.lineTo(176, 310); ctx.lineTo(248, 310); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(1464, 270); ctx.lineTo(1364, 270); ctx.lineTo(1324, 310); ctx.lineTo(1252, 310); ctx.stroke();
+            drawBox(ctx, 248, 301, 18, 18, { fill: '#00D4FF', border: 3, borderColor: '#0A192F' });
+            drawBox(ctx, 1234, 301, 18, 18, { fill: '#00D4FF', border: 3, borderColor: '#0A192F' });
+            ctx.strokeStyle = '#00D4FF';
+            ctx.lineWidth = 4;
+            ctx.beginPath(); ctx.moveTo(36, 600); ctx.lineTo(110, 600); ctx.lineTo(110, 650); ctx.lineTo(156, 650); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(1464, 600); ctx.lineTo(1390, 600); ctx.lineTo(1390, 650); ctx.lineTo(1344, 650); ctx.stroke();
+            // Plus signs
+            ctx.lineWidth = 5;
+            [[96, 212], [1404, 212]].forEach(([px, py]) => {
+                ctx.beginPath(); ctx.moveTo(px, py - 14); ctx.lineTo(px, py + 14); ctx.moveTo(px - 14, py); ctx.lineTo(px + 14, py); ctx.stroke();
+            });
+            ctx.strokeStyle = '#94A3B8';
+            ctx.lineWidth = 4;
+            [[112, 532], [1388, 532]].forEach(([px, py]) => {
+                ctx.beginPath(); ctx.moveTo(px, py - 12); ctx.lineTo(px, py + 12); ctx.moveTo(px - 12, py); ctx.lineTo(px + 12, py); ctx.stroke();
+            });
+            // Arrows
+            ctx.strokeStyle = '#00D4FF';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.moveTo(180, 418); ctx.lineTo(222, 418); ctx.moveTo(206, 404); ctx.lineTo(222, 418); ctx.lineTo(206, 432); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(1320, 418); ctx.lineTo(1278, 418); ctx.moveTo(1294, 404); ctx.lineTo(1278, 418); ctx.lineTo(1294, 432); ctx.stroke();
+            ctx.fillStyle = '#1D4ED8';
+            ctx.fillRect(78, 456, 14, 14);
+            ctx.fillRect(1408, 456, 14, 14);
+
+            // 3. Top & Bottom Marquee Strips
+            const marqTxt = 'IF DAY 2026  \u2605  TECH-DRIVEN BUSINESS  \u2605  AI ERA  \u2605  IF DAY 2026  \u2605  TECH-DRIVEN BUSINESS  \u2605  AI ERA  \u2605  IF DAY 2026';
+            drawBox(ctx, 0, 0, W, 38, { fill: P.marqTopBg });
+            ctx.fillStyle = P.border;
+            ctx.fillRect(0, 38, W, 4);
+            drawBox(ctx, 0, H - 38, W, 38, { fill: P.marqBotBg });
+            ctx.fillStyle = P.border;
+            ctx.fillRect(0, H - 42, W, 4);
+            ctx.font = '900 14px "Montserrat", sans-serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = P.marqTopTxt;
+            ctx.fillText(marqTxt, 24, 19);
+            ctx.fillStyle = P.marqBotTxt;
+            ctx.fillText(marqTxt, 24, H - 19);
+
+            // Outer 6px Frame
             ctx.lineWidth = 6;
             ctx.strokeStyle = P.border;
             ctx.strokeRect(3, 3, W - 6, H - 6);
 
-            // Corner Brackets + Circuit Accents
-            ctx.strokeStyle = '#00D4FF';
-            ctx.lineWidth = 4;
-            [[24, 72, 24, 24, 72, 24], [1428, 24, 1476, 24, 1476, 72], [24, 978, 24, 1026, 72, 1026], [1428, 1026, 1476, 1026, 1476, 978]].forEach(([x1,y1,x2,y2,x3,y3]) => {
-                ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.lineTo(x3, y3); ctx.stroke();
-            });
-            ctx.strokeStyle = '#1D4ED8';
-            ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(56, 260); ctx.lineTo(130, 260); ctx.lineTo(160, 290); ctx.lineTo(210, 290); ctx.stroke();
-            ctx.beginPath(); ctx.moveTo(1444, 260); ctx.lineTo(1370, 260); ctx.lineTo(1340, 290); ctx.lineTo(1290, 290); ctx.stroke();
-            ctx.fillStyle = '#00D4FF';
-            ctx.fillRect(210, 284, 12, 12);
-            ctx.fillRect(1278, 284, 12, 12);
-
-            // 2. Top Bar
-            const stripX = 56, stripY = 48, stripW = 448, stripH = 74;
-            drawBox(ctx, stripX, stripY, stripW, stripH, { fill: '#F8FAFC', border: 3, borderColor: P.logoBorder, shadow: 6, shadowColor: P.logoShd });
+            // 4. Top Bar (Logos + Rotated Sticker Badge)
+            const stripX = 56, stripY = 66, stripW = 452, stripH = 74;
+            drawBox(ctx, stripX, stripY, stripW, stripH, { fill: '#F8FAFC', border: 4, borderColor: P.logoBorder, shadow: 10, shadowColor: P.logoShd });
             [himaImg, kabImg, lpkiaImg].forEach((img, idx) => {
-                const lx = stripX + 18 + idx * 66;
-                const ly = stripY + 11;
-                drawBox(ctx, lx, ly, 52, 52, { fill: '#FFFFFF', border: 2, borderColor: '#0A192F' });
+                const lx = stripX + 18 + idx * 64;
+                const ly = stripY + 12;
+                drawBox(ctx, lx, ly, 50, 50, { fill: '#FFFFFF', border: 3, borderColor: '#0A192F' });
                 if (img) {
-                    const maxD = 42;
+                    const maxD = 40;
                     const sc = Math.min(maxD / img.width, maxD / img.height);
                     const dw = img.width * sc, dh = img.height * sc;
-                    ctx.drawImage(img, lx + (52 - dw) / 2, ly + (52 - dh) / 2, dw, dh);
+                    ctx.drawImage(img, lx + (50 - dw) / 2, ly + (50 - dh) / 2, dw, dh);
                 }
             });
             ctx.fillStyle = '#0A192F';
-            ctx.fillRect(stripX + 216, stripY + 14, 3, 46);
+            ctx.fillRect(stripX + 214, stripY + 14, 4, 46);
             ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
             ctx.font = '900 17px "Montserrat", sans-serif';
             ctx.fillStyle = '#0A192F';
-            ctx.fillText('HIMA INFORMATIKA', stripX + 232, stripY + 29);
+            ctx.fillText('HIMA INFORMATIKA', stripX + 230, stripY + 29);
             ctx.font = '700 12px "Montserrat", sans-serif';
             ctx.fillStyle = '#1D4ED8';
-            ctx.fillText('IDE LPKIA', stripX + 232, stripY + 49);
+            ctx.fillText('IDE LPKIA', stripX + 230, stripY + 49);
 
             ctx.font = '900 20px "Montserrat", sans-serif';
-            const badgeW = Math.max(200, ctx.measureText(v.badge).width + 52);
-            const badgeH = 52;
-            const badgeX = W - 56 - badgeW;
-            const badgeY = 56;
-            drawBox(ctx, badgeX, badgeY, badgeW, badgeH, { fill: P.badgeBg, border: 3, borderColor: P.badgeBorder, shadow: 6, shadowColor: P.badgeShd });
+            const badgeW = Math.max(210, ctx.measureText(v.badge).width + 52);
+            const badgeH = 54;
+            const badgeCX = W - 56 - badgeW / 2;
+            const badgeCY = 98;
+            ctx.save();
+            ctx.translate(badgeCX, badgeCY);
+            ctx.rotate((2 * Math.PI) / 180);
+            drawBox(ctx, -badgeW / 2, -badgeH / 2, badgeW, badgeH, { fill: P.badgeBg, border: 4, borderColor: P.badgeBorder, shadow: 10, shadowColor: P.badgeShd });
             ctx.fillStyle = P.badgeTxt;
             ctx.textAlign = 'center';
-            ctx.fillText(v.badge, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1);
+            ctx.fillText(v.badge, 0, 1);
+            ctx.restore();
 
-            // 3. Center Hero
-            ctx.font = '800 18px "Montserrat", sans-serif';
+            // 5. Center Hero
+            ctx.font = '900 17px "Montserrat", sans-serif';
             const ebW = ctx.measureText(v.eyebrow).width + 48;
             const ebH = 38;
-            const ebX = (W - ebW) / 2;
-            const ebY = 200;
-            drawBox(ctx, ebX, ebY, ebW, ebH, { fill: P.eyebrowBg, border: 2, borderColor: P.eyebrowBorder, shadow: 4, shadowColor: P.eyebrowShd });
+            ctx.save();
+            ctx.translate(W / 2, 198);
+            ctx.rotate((-1.5 * Math.PI) / 180);
+            drawBox(ctx, -ebW / 2, -ebH / 2, ebW, ebH, { fill: P.eyebrowBg, border: 4, borderColor: P.eyebrowBorder, shadow: 10, shadowColor: P.eyebrowShd });
             ctx.fillStyle = P.eyebrowTxt;
-            ctx.fillText(v.eyebrow, W / 2, ebY + ebH / 2 + 1);
+            ctx.textAlign = 'center';
+            ctx.fillText(v.eyebrow, 0, 1);
+            ctx.restore();
 
-            ctx.font = '900 124px "Montserrat", sans-serif';
+            // IF DAY Massive Headline (Stroke + Hard Offset Shadow)
+            const titleUp = v.title.toUpperCase();
+            const titleFs = fitTextSize(titleUp, '900 {FS}px "Montserrat", sans-serif', 1240, 134, 62);
+            ctx.save();
+            ctx.font = `900 ${titleFs}px "Montserrat", sans-serif`;
+            ctx.textAlign = 'center';
+            ctx.lineJoin = 'miter';
             ctx.fillStyle = P.titleShd;
-            ctx.fillText(v.title, W / 2 + 7, 322 + 7);
+            ctx.fillText(titleUp, W / 2 + 10, 312 + 10);
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = P.titleStroke;
+            ctx.strokeText(titleUp, W / 2, 312);
             ctx.fillStyle = P.titleTxt;
-            ctx.fillText(v.title, W / 2, 322);
+            ctx.fillText(titleUp, W / 2, 312);
+            ctx.restore();
 
-            ctx.font = '900 48px "Montserrat", sans-serif';
-            const thW = Math.min(1260, ctx.measureText(v.theme).width + 78);
-            const thH = 86;
+            // TECH-DRIVEN BUSINESS Block
+            const themeUp = v.theme.toUpperCase();
+            const themeFs = fitTextSize(themeUp, '900 {FS}px "Montserrat", sans-serif', 1160, 46, 24);
+            ctx.font = `900 ${themeFs}px "Montserrat", sans-serif`;
+            const thW = Math.min(1260, ctx.measureText(themeUp).width + 82);
+            const thH = 84;
             const thX = (W - thW) / 2;
-            const thY = 408;
-            drawBox(ctx, thX, thY, thW, thH, { fill: P.themeBg, border: 4, borderColor: P.themeBorder, shadow: 8, shadowColor: P.themeShd });
+            const thY = 398;
+            drawBox(ctx, thX, thY, thW, thH, { fill: P.themeBg, border: 5, borderColor: P.themeBorder, shadow: 12, shadowColor: P.themeShd });
             ctx.fillStyle = P.themeTxt;
-            ctx.fillText(v.theme, W / 2, thY + thH / 2 + 2);
+            ctx.textAlign = 'center';
+            ctx.fillText(themeUp, W / 2, thY + thH / 2 + 2);
 
-            ctx.font = '800 27px "Montserrat", sans-serif';
-            ctx.fillStyle = P.subTxt;
-            ctx.fillText(v.subtitle, W / 2, 542);
+            // Subtitle with solid Cyan "AI Era" highlight block
+            const subFs = fitTextSize(v.subtitle, '800 {FS}px "Montserrat", sans-serif', 1180, 26, 16);
+            ctx.font = `800 ${subFs}px "Montserrat", sans-serif`;
+            const mAi = v.subtitle.match(/^(.*?)(AI Era)(.*)$/i);
+            if (mAi) {
+                const pre = mAi[1], hl = mAi[2], post = mAi[3];
+                const wPre = ctx.measureText(pre).width;
+                const wHl = ctx.measureText(hl).width + 24;
+                const wPost = ctx.measureText(post).width;
+                const totW = wPre + wHl + wPost;
+                let sx = W / 2 - totW / 2;
+                const sy = 534;
+                ctx.textAlign = 'left';
+                ctx.fillStyle = P.subTxt;
+                ctx.fillText(pre, sx, sy);
+                sx += wPre;
+                drawBox(ctx, sx, sy - subFs * 0.72, wHl, subFs * 1.44, { fill: '#00D4FF', border: 3, borderColor: '#0A192F' });
+                ctx.fillStyle = '#0A192F';
+                ctx.fillText(hl, sx + 12, sy);
+                sx += wHl;
+                ctx.fillStyle = P.subTxt;
+                ctx.fillText(post, sx, sy);
+                ctx.textAlign = 'center';
+            } else {
+                ctx.fillStyle = P.subTxt;
+                ctx.fillText(v.subtitle, W / 2, 534);
+            }
 
-            // 4. Content Card
-            const cardW = 1180, cardX = (W - cardW) / 2, cardY = 626;
-            ctx.font = '600 29px "Inter", sans-serif';
-            const bodyLines = wrapCanvasLines(ctx, v.body, cardW - 96);
-            const lineH = 44;
+            // 6. Layered Content Card (Backing Card + Main Terminal Card)
+            const cardW = 1180, cardX = (W - cardW) / 2, cardY = 602;
+            const bodyFs = v.body.length > 130 ? 24 : (v.body.length > 95 ? 26 : 29);
+            ctx.font = `700 ${bodyFs}px "Inter", sans-serif`;
+            const bodyLines = wrapCanvasLines(ctx, v.body, cardW - 96).slice(0, 3);
+            const lineH = Math.round(bodyFs * 1.42);
             const barH = 44;
-            const bodyH = Math.max(110, bodyLines.length * lineH + 52);
+            const bodyH = Math.max(108, bodyLines.length * lineH + 48);
             const cardH = barH + bodyH;
-            drawBox(ctx, cardX, cardY, cardW, cardH, { fill: P.cardBg, border: 4, borderColor: P.cardBorder, shadow: 10, shadowColor: P.cardShd });
+
+            // Stacked paper backing card (+14px, +14px)
+            drawBox(ctx, cardX + 14, cardY + 14, cardW, cardH, { fill: P.cardBackBg, border: 4, borderColor: P.cardBackBorder });
+            // Main Card
+            drawBox(ctx, cardX, cardY, cardW, cardH, { fill: P.cardBg, border: 5, borderColor: P.cardBorder, shadow: 10, shadowColor: P.cardShd });
 
             drawBox(ctx, cardX + 2, cardY + 2, cardW - 4, barH, { fill: '#0A192F' });
             ctx.fillStyle = P.cardBorder;
-            ctx.fillRect(cardX, cardY + barH, cardW, 3);
-            [['#00D4FF', 20], ['#1D4ED8', 42], ['#F8FAFC', 64]].forEach(([col, dx]) => {
-                ctx.fillStyle = col;
-                ctx.fillRect(cardX + dx, cardY + 15, 14, 14);
+            ctx.fillRect(cardX, cardY + barH, cardW, 4);
+            [['#00D4FF', 20], ['#1D4ED8', 46], ['#F8FAFC', 72]].forEach(([col, dx]) => {
+                drawBox(ctx, cardX + dx, cardY + 14, 16, 16, { fill: col, border: col === '#F8FAFC' ? 0 : 2, borderColor: '#F8FAFC' });
             });
             ctx.textAlign = 'right';
             ctx.font = '800 13px "Montserrat", sans-serif';
             ctx.fillStyle = '#00D4FF';
-            ctx.fillText(v.cardBar, cardX + cardW - 22, cardY + barH / 2 + 1);
+            ctx.fillText(v.cardBar.toUpperCase(), cardX + cardW - 22, cardY + barH / 2 + 1);
 
             ctx.textAlign = 'center';
-            ctx.font = '600 29px "Inter", sans-serif';
+            ctx.font = `700 ${bodyFs}px "Inter", sans-serif`;
             ctx.fillStyle = P.cardTxt;
             const textStartY = cardY + barH + (bodyH - bodyLines.length * lineH) / 2 + lineH / 2;
             bodyLines.forEach((ln, idx) => {
                 ctx.fillText(ln, W / 2, textStartY + idx * lineH);
             });
 
-            // 5. Footer Pills
-            const footY = H - 48 - 42;
-            ctx.font = '700 16px "Montserrat", sans-serif';
-            const flW = ctx.measureText(v.footLeft).width + 38;
-            const frW = ctx.measureText(v.footRight).width + 38;
-            drawBox(ctx, cardX, footY, flW, 42, { fill: P.footBg, border: 2, borderColor: P.footBorder });
-            drawBox(ctx, cardX + cardW - frW, footY, frW, 42, { fill: P.footBg, border: 2, borderColor: P.footBorder });
+            // 7. Bottom Sticker Pills
+            const footY = H - 38 - 28 - 44;
+            ctx.font = '900 16px "Montserrat", sans-serif';
+            const flW = ctx.measureText(v.footLeft.toUpperCase()).width + 42;
+            const frW = ctx.measureText(v.footRight.toUpperCase()).width + 42;
+
+            ctx.save();
+            ctx.translate(cardX + flW / 2, footY + 22);
+            ctx.rotate((-1.5 * Math.PI) / 180);
+            drawBox(ctx, -flW / 2, -22, flW, 44, { fill: P.footBg, border: 4, borderColor: P.footBorder, shadow: 10, shadowColor: '#00D4FF' });
             ctx.fillStyle = P.footTxt;
-            ctx.fillText(v.footLeft, cardX + flW / 2, footY + 22);
-            ctx.fillText(v.footRight, cardX + cardW - frW / 2, footY + 22);
+            ctx.fillText(v.footLeft.toUpperCase(), 0, 1);
+            ctx.restore();
+
+            ctx.save();
+            ctx.translate(cardX + cardW - frW / 2, footY + 22);
+            ctx.rotate((1.5 * Math.PI) / 180);
+            drawBox(ctx, -frW / 2, -22, frW, 44, { fill: P.footBg, border: 4, borderColor: P.footBorder, shadow: 10, shadowColor: '#1D4ED8' });
+            ctx.fillStyle = P.footTxt;
+            ctx.fillText(v.footRight.toUpperCase(), 0, 1);
+            ctx.restore();
 
             return canvas.toDataURL(format === 'jpeg' ? 'image/jpeg' : 'image/png', 0.96);
         }
