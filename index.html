@@ -60,7 +60,7 @@
             transform: translate(2px, 2px);
         }
 
-        /* Cue Card Canvas (1500 x 1050) */
+        /* Cue Card Canvas (1500 x 1050) — JIPCUP Reference Layout + IF DAY Palette */
         .cue-canvas {
             width: 1500px;
             height: 1050px;
@@ -71,9 +71,8 @@
             color: var(--if-white);
             border: 6px solid var(--if-white);
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            padding: 64px 72px;
+            align-items: center;
+            justify-content: center;
         }
         .cue-canvas.mode-light {
             background-color: var(--if-white);
@@ -81,38 +80,78 @@
             border: 6px solid #050B16;
         }
 
-        .cue-inner {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+        /* Center Main Card */
+        .cue-main-card {
             position: relative;
             z-index: 10;
-            min-height: 0;
+            width: 1180px;
+            height: 820px;
+            background: var(--if-slate);
+            border: 5px solid var(--if-white);
+            box-shadow: 12px 12px 0 var(--if-cyan);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 72px;
+            overflow: hidden;
+        }
+        .cue-canvas.mode-light .cue-main-card {
+            background: var(--if-white);
+            border-color: #050B16;
+            box-shadow: 12px 12px 0 var(--if-blue);
         }
 
-        /* Clean Top Bar */
-        .cue-logo-strip {
-            background: var(--if-white);
-            border: 4px solid var(--if-white);
-            padding: 9px 18px;
-            display: inline-flex;
+        /* Faint Rotated Watermark */
+        .cue-watermark {
+            position: absolute;
+            inset: 0;
+            display: flex;
             align-items: center;
-            gap: 14px;
+            justify-content: center;
+            pointer-events: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 270px;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            text-transform: uppercase;
+            color: var(--if-cyan);
+            opacity: 0.06;
+            transform: rotate(-12deg);
+            user-select: none;
+            white-space: nowrap;
         }
-        .cue-canvas.mode-light .cue-logo-strip {
-            border-color: #050B16;
+        .cue-canvas.mode-light .cue-watermark {
+            color: var(--if-blue);
+            opacity: 0.07;
+        }
+
+        /* Centered 3 Logos at Top of Card */
+        .cue-logos-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 26px;
+            position: relative;
+            z-index: 2;
         }
         .cue-logo-item {
-            width: 50px;
-            height: 50px;
+            width: 76px;
+            height: 76px;
             background: #FFFFFF;
-            border: 3px solid var(--if-navy);
-            padding: 4px;
+            border: 4px solid var(--if-white);
+            box-shadow: 5px 5px 0 var(--if-blue);
+            padding: 6px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+        }
+        .cue-canvas.mode-light .cue-logo-item {
+            border-color: #050B16;
+            box-shadow: 5px 5px 0 var(--if-cyan);
         }
         .cue-logo-item img {
             width: 100%;
@@ -120,186 +159,95 @@
             object-fit: contain;
             display: block;
         }
-        .cue-org-text {
-            border-left: 4px solid var(--if-navy);
-            padding-left: 14px;
-            color: var(--if-navy);
-        }
-        .cue-badge-right {
-            background: var(--if-blue);
-            color: var(--if-white);
-            border: 4px solid var(--if-white);
-            box-shadow: 8px 8px 0 var(--if-cyan);
-            padding: 12px 24px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 20px;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            transform: rotate(-2deg);
-        }
-        .cue-canvas.mode-light .cue-badge-right {
-            border-color: #050B16;
-            box-shadow: 8px 8px 0 var(--if-cyan);
-        }
 
-        /* Hero Block */
-        .cue-eyebrow {
-            display: inline-block;
-            background: var(--if-slate);
-            color: var(--if-cyan);
-            border: 3px solid var(--if-white);
-            padding: 8px 22px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 900;
-            font-size: 16px;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
-        .cue-canvas.mode-light .cue-eyebrow {
-            background: var(--if-white);
-            color: var(--if-navy);
-            border-color: #050B16;
-        }
+        /* Giant Stacked Headline */
         .cue-title-main {
+            position: relative;
+            z-index: 2;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 138px;
-            line-height: 0.94;
+            font-size: 162px;
+            line-height: 0.92;
             letter-spacing: -0.02em;
             color: var(--if-white);
             -webkit-text-stroke: 4px #050B16;
             paint-order: stroke fill;
             text-shadow: 10px 10px 0 var(--if-blue);
             text-transform: uppercase;
-            margin: 22px 0 22px 0;
-            max-width: 1240px;
+            text-align: center;
+            max-width: 1040px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
         .cue-canvas.mode-light .cue-title-main {
-            color: var(--if-navy);
-            -webkit-text-stroke: 3px #050B16;
+            color: var(--if-blue);
+            -webkit-text-stroke: 4px #050B16;
             text-shadow: 10px 10px 0 var(--if-cyan);
         }
-        .cue-theme-box {
-            display: inline-block;
-            background: var(--if-blue);
-            color: var(--if-white);
-            border: 5px solid var(--if-white);
-            box-shadow: 10px 10px 0 var(--if-cyan);
-            padding: 16px 42px;
+        .cue-theme-line {
+            position: relative;
+            z-index: 2;
+            margin-top: 12px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 900;
-            font-size: 46px;
-            letter-spacing: 0.03em;
+            font-size: 68px;
+            line-height: 1.02;
+            letter-spacing: -0.01em;
+            color: var(--if-cyan);
+            -webkit-text-stroke: 3px #050B16;
+            paint-order: stroke fill;
+            text-shadow: 7px 7px 0 var(--if-blue);
             text-transform: uppercase;
-            line-height: 1.08;
-            max-width: 1220px;
+            text-align: center;
+            max-width: 1040px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
-        .cue-canvas.mode-light .cue-theme-box {
-            border-color: #050B16;
-            box-shadow: 10px 10px 0 #050B16;
+        .cue-canvas.mode-light .cue-theme-line {
+            color: var(--if-navy);
+            -webkit-text-stroke: 2px #050B16;
+            text-shadow: 7px 7px 0 var(--if-cyan);
         }
-        .cue-subtitle {
+
+        /* Tagline Below Headline */
+        .cue-tagline {
+            position: relative;
+            z-index: 2;
+            margin-top: 30px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 800;
-            font-size: 26px;
-            letter-spacing: 0.02em;
+            font-size: 25px;
+            line-height: 1.45;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-align: center;
             color: var(--if-white);
-            margin-top: 24px;
-            max-width: 1180px;
+            max-width: 960px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
-        .cue-canvas.mode-light .cue-subtitle {
+        .cue-canvas.mode-light .cue-tagline {
             color: var(--if-navy);
         }
         .cue-hl-cyan {
             display: inline-block;
             background: var(--if-cyan);
             color: #0A192F;
-            border: 3px solid #0A192F;
-            padding: 1px 12px;
+            border: 3px solid #050B16;
+            padding: 0 10px;
             margin: 0 2px;
         }
 
-        /* Clean Single-Layer Content Card */
-        .cue-card-stack {
-            position: relative;
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-        .cue-card {
-            position: relative;
-            z-index: 1;
-            width: 100%;
-            background: var(--if-slate);
-            border: 5px solid var(--if-white);
-            box-shadow: 10px 10px 0 var(--if-cyan);
-        }
-        .cue-canvas.mode-light .cue-card {
-            background: var(--if-white);
-            border-color: #050B16;
-            box-shadow: 10px 10px 0 var(--if-blue);
-        }
-        .cue-card-bar {
-            background: var(--if-navy);
-            border-bottom: 4px solid var(--if-white);
-            padding: 10px 22px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .cue-canvas.mode-light .cue-card-bar {
-            background: var(--if-navy);
-            border-bottom-color: #050B16;
-        }
-        .cue-card-body {
-            padding: 28px 48px;
-            text-align: center;
-            font-family: 'Inter', sans-serif;
-            font-weight: 700;
-            font-size: 34px;
-            line-height: 1.38;
-            color: var(--if-white);
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-        .cue-canvas.mode-light .cue-card-body {
-            color: var(--if-navy);
-        }
-
-        /* Clean Flat Footer with Top Rule */
-        .cue-foot-row {
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            border-top: 2px solid rgba(148, 163, 184, 0.45);
-            padding-top: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .cue-canvas.mode-light .cue-foot-row {
-            border-top-color: rgba(10, 25, 47, 0.35);
-        }
-        .cue-foot-pill {
-            color: var(--if-silver);
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 800;
-            font-size: 16px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-        .cue-canvas.mode-light .cue-foot-pill {
-            color: var(--if-navy);
+        /* 4 Corner Tech Stickers */
+        .cue-sticker {
+            position: absolute;
+            z-index: 20;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -355,42 +303,20 @@
 
                 <div class="space-y-3">
                     <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Badge Kanan Atas</label>
-                        <input id="inBadge" type="text" class="nb-input" value="CUE CARD • MC" oninput="syncDom()" />
-                    </div>
-                    <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Label Prodi / Eyebrow</label>
-                        <input id="inEyebrow" type="text" class="nb-input" value="PRODI TEKNIK INFORMATIKA" oninput="syncDom()" />
-                    </div>
-                    <div>
                         <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Judul Utama</label>
                         <input id="inTitle" type="text" class="nb-input" value="IF DAY" oninput="syncDom()" />
                     </div>
                     <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Blok Tema Utama</label>
+                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Sub-Judul / Tema</label>
                         <input id="inTheme" type="text" class="nb-input" value="TECH-DRIVEN BUSINESS" oninput="syncDom()" />
                     </div>
                     <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Subjudul (Inggris)</label>
-                        <input id="inSubtitle" type="text" class="nb-input" value="Building Adaptive &amp; Innovative Talents in the AI Era" oninput="syncDom()" />
+                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Tagline / Isi Cue Card</label>
+                        <textarea id="inBody" rows="3" class="nb-input resize-none" oninput="syncDom()">Membangun Talenta Adaptif &amp; Inovatif di Era AI</textarea>
                     </div>
                     <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Header Kotak Isi</label>
-                        <input id="inCardBar" type="text" class="nb-input" value="TAGLINE // IF DAY 2026" oninput="syncDom()" />
-                    </div>
-                    <div>
-                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Teks Isi Cue Card</label>
-                        <textarea id="inBody" rows="3" class="nb-input resize-none" oninput="syncDom()">Membangun Talenta Adaptif dan Inovatif melalui Sinergi Teknologi dan Bisnis di Era AI</textarea>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Footer Kiri</label>
-                            <input id="inFootLeft" type="text" class="nb-input" value="19 JANUARI • GSG IDE LPKIA" oninput="syncDom()" />
-                        </div>
-                        <div>
-                            <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Footer Kanan</label>
-                            <input id="inFootRight" type="text" class="nb-input" value="DIVISI PDD • HMIF LPKIA" oninput="syncDom()" />
-                        </div>
+                        <label class="block font-head font-bold text-[11px] text-[#94A3B8] uppercase tracking-wider mb-1">Stiker Kanan Atas</label>
+                        <input id="inBadge" type="text" class="nb-input" value="AI ERA!" oninput="syncDom()" />
                     </div>
                 </div>
 
@@ -425,66 +351,97 @@
         <main id="canvasViewport" class="flex-1 bg-[#040B16] overflow-auto studio-scroll flex items-center justify-center p-8">
             <div id="canvasScaleWrap" class="relative shrink-0">
                 <div id="cueCanvas" class="cue-canvas">
-                    <!-- 4 Corner Plus Marks (Low Opacity) -->
-                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-[2]" viewBox="0 0 1500 1050" aria-hidden="true">
-                        <g stroke="#94A3B8" stroke-width="3" opacity="0.28">
-                            <path d="M36 26 V46 M26 36 H46" />
-                            <path d="M1464 26 V46 M1454 36 H1474" />
-                            <path d="M36 1004 V1024 M26 1014 H46" />
-                            <path d="M1464 1004 V1024 M1454 1014 H1474" />
-                        </g>
+                    <!-- Outer Corner Frame: Tilted Grids (TL & BR) + Checkerboard (TR & BL) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-[1]" viewBox="0 0 1500 1050" aria-hidden="true">
+                        <defs>
+                            <pattern id="patGridTL" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+                                <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#F8FAFC" stroke-width="1.6" stroke-opacity="0.32" />
+                            </pattern>
+                            <pattern id="patCheckTR" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(10)">
+                                <rect x="0" y="0" width="44" height="44" fill="#1D4ED8" />
+                                <rect x="44" y="0" width="44" height="44" fill="#F8FAFC" />
+                                <rect x="0" y="44" width="44" height="44" fill="#F8FAFC" />
+                                <rect x="44" y="44" width="44" height="44" fill="#1D4ED8" />
+                            </pattern>
+                            <pattern id="patCheckBL" width="88" height="88" patternUnits="userSpaceOnUse" patternTransform="rotate(-10)">
+                                <rect x="0" y="0" width="44" height="44" fill="#00D4FF" />
+                                <rect x="44" y="0" width="44" height="44" fill="#F8FAFC" />
+                                <rect x="0" y="44" width="44" height="44" fill="#F8FAFC" />
+                                <rect x="44" y="44" width="44" height="44" fill="#00D4FF" />
+                            </pattern>
+                        </defs>
+                        <!-- Top-Left Grid Block -->
+                        <rect x="0" y="0" width="320" height="300" fill="#1D4ED8" />
+                        <rect x="0" y="0" width="320" height="300" fill="url(#patGridTL)" />
+                        <!-- Bottom-Right Grid Block -->
+                        <rect x="1150" y="750" width="350" height="300" fill="#1D4ED8" />
+                        <rect x="1150" y="750" width="350" height="300" fill="url(#patGridTL)" />
+                        <!-- Top-Right Checkerboard -->
+                        <polygon points="1130,0 1500,0 1500,340 1240,260" fill="url(#patCheckTR)" stroke="#050B16" stroke-width="4" />
+                        <!-- Bottom-Left Checkerboard -->
+                        <polygon points="0,710 260,790 360,1050 0,1050" fill="url(#patCheckBL)" stroke="#050B16" stroke-width="4" />
                     </svg>
 
-                    <div class="cue-inner">
-                        <!-- Top Bar -->
-                        <div class="flex items-center justify-between">
-                            <div class="cue-logo-strip">
-                                <div class="cue-logo-item"><img id="imgHima" src="assets/logo-hima.png" alt="HIMA IF" /></div>
-                                <div class="cue-logo-item"><img id="imgKabinet" src="assets/akaab.jpeg" alt="Kabinet Aksara Nirmana" /></div>
-                                <div class="cue-logo-item"><img id="imgLpkia" src="assets/logo-lpkia.jpg" alt="IDE LPKIA" /></div>
-                                <div class="cue-org-text">
-                                    <div class="font-head font-black text-[17px] leading-tight tracking-wide">HIMA INFORMATIKA</div>
-                                    <div class="font-head font-bold text-[12px] tracking-[0.2em] text-[#1D4ED8]">IDE LPKIA</div>
-                                </div>
-                            </div>
+                    <!-- Large Center Card -->
+                    <div class="cue-main-card">
+                        <div id="outWatermark" class="cue-watermark" aria-hidden="true">IF DAY</div>
 
-                            <div id="outBadge" class="cue-badge-right">CUE CARD • MC</div>
+                        <div class="cue-logos-top">
+                            <div class="cue-logo-item"><img id="imgHima" src="assets/logo-hima.png" alt="HIMA IF" /></div>
+                            <div class="cue-logo-item"><img id="imgKabinet" src="assets/akaab.jpeg" alt="Kabinet Aksara Nirmana" /></div>
+                            <div class="cue-logo-item"><img id="imgLpkia" src="assets/logo-lpkia.jpg" alt="IDE LPKIA" /></div>
                         </div>
 
-                        <!-- Center Hero -->
-                        <div class="flex flex-col items-center text-center my-auto py-4">
-                            <div id="outEyebrow" class="cue-eyebrow">PRODI TEKNIK INFORMATIKA</div>
-                            <h1 id="outTitle" class="cue-title-main">IF DAY</h1>
-                            <div id="outTheme" class="cue-theme-box">TECH-DRIVEN BUSINESS</div>
-                            <p id="outSubtitle" class="cue-subtitle">Building Adaptive &amp; Innovative Talents in the <span class="cue-hl-cyan">AI Era</span></p>
-                        </div>
+                        <h1 id="outTitle" class="cue-title-main">IF DAY</h1>
+                        <div id="outTheme" class="cue-theme-line">TECH-DRIVEN BUSINESS</div>
+                        <p id="outBody" class="cue-tagline">Membangun Talenta Adaptif &amp; Inovatif di <span class="cue-hl-cyan">Era AI</span></p>
+                    </div>
 
-                        <!-- Bottom Content Card + Flat Footer -->
-                        <div class="space-y-7">
-                            <div class="cue-card-stack">
-                                <div class="cue-card">
-                                    <div class="cue-card-bar">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="w-4 h-4 bg-[#00D4FF] inline-block border-2 border-[#F8FAFC]"></span>
-                                            <span class="w-4 h-4 bg-[#1D4ED8] inline-block border-2 border-[#F8FAFC]"></span>
-                                            <span class="w-4 h-4 bg-[#F8FAFC] inline-block"></span>
-                                        </div>
-                                        <span id="outCardBar" class="font-head font-extrabold text-[13px] tracking-[0.18em] text-[#00D4FF] uppercase">
-                                            TAGLINE // IF DAY 2026
-                                        </span>
-                                    </div>
-                                    <div id="outBody" class="cue-card-body">
-                                        Membangun Talenta Adaptif dan Inovatif melalui Sinergi Teknologi dan Bisnis di Era AI
-                                    </div>
-                                </div>
-                            </div>
+                    <!-- 4 Die-Cut Corner Tech/AI Stickers -->
+                    <!-- Top-Left: Terminal </> -->
+                    <svg class="cue-sticker" style="left:46px;top:92px;width:190px;height:160px;transform:rotate(-8deg);" viewBox="0 0 190 160" aria-hidden="true">
+                        <rect x="12" y="12" width="166" height="130" fill="#F8FAFC" stroke="#050B16" stroke-width="5" />
+                        <rect x="20" y="20" width="150" height="114" fill="#0A192F" stroke="#050B16" stroke-width="3" />
+                        <rect x="20" y="20" width="150" height="28" fill="#1D4ED8" />
+                        <rect x="30" y="28" width="12" height="12" fill="#00D4FF" />
+                        <rect x="48" y="28" width="12" height="12" fill="#F8FAFC" />
+                        <text x="95" y="102" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="44" fill="#00D4FF">&lt;/&gt;</text>
+                    </svg>
 
-                            <div class="cue-foot-row">
-                                <div id="outFootLeft" class="cue-foot-pill">19 JANUARI • GSG IDE LPKIA</div>
-                                <div id="outFootRight" class="cue-foot-pill">DIVISI PDD • HMIF LPKIA</div>
-                            </div>
+                    <!-- Top-Right: "AI ERA!" Comic Burst -->
+                    <div class="cue-sticker" style="right:42px;top:58px;transform:rotate(11deg);">
+                        <div class="relative bg-[#00D4FF] text-[#0A192F] border-[5px] border-[#050B16] px-7 py-3 font-head font-black text-[40px] leading-none tracking-tight uppercase" style="box-shadow:8px 8px 0 #F8FAFC;">
+                            <span id="outBadge">AI ERA!</span>
                         </div>
                     </div>
+
+                    <!-- Bottom-Left: AI CPU Chip -->
+                    <svg class="cue-sticker" style="left:58px;bottom:56px;width:185px;height:185px;transform:rotate(8deg);" viewBox="0 0 185 185" aria-hidden="true">
+                        <rect x="20" y="20" width="145" height="145" fill="#F8FAFC" stroke="#050B16" stroke-width="5" />
+                        <!-- Pins -->
+                        <g fill="#00D4FF" stroke="#050B16" stroke-width="3">
+                            <rect x="54" y="8" width="14" height="22" /><rect x="86" y="8" width="14" height="22" /><rect x="118" y="8" width="14" height="22" />
+                            <rect x="54" y="155" width="14" height="22" /><rect x="86" y="155" width="14" height="22" /><rect x="118" y="155" width="14" height="22" />
+                            <rect x="8" y="54" width="22" height="14" /><rect x="8" y="86" width="22" height="14" /><rect x="8" y="118" width="22" height="14" />
+                            <rect x="155" y="54" width="22" height="14" /><rect x="155" y="86" width="22" height="14" /><rect x="155" y="118" width="22" height="14" />
+                        </g>
+                        <rect x="34" y="34" width="117" height="117" fill="#0A192F" stroke="#050B16" stroke-width="4" />
+                        <rect x="52" y="52" width="81" height="81" fill="#1D4ED8" stroke="#00D4FF" stroke-width="4" />
+                        <text x="92" y="106" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="38" fill="#F8FAFC">AI</text>
+                    </svg>
+
+                    <!-- Bottom-Right: Tech Rocket / Node -->
+                    <svg class="cue-sticker" style="right:54px;bottom:52px;width:185px;height:185px;transform:rotate(-8deg);" viewBox="0 0 185 185" aria-hidden="true">
+                        <circle cx="92" cy="92" r="76" fill="#F8FAFC" stroke="#050B16" stroke-width="5" />
+                        <circle cx="92" cy="92" r="62" fill="#0A192F" stroke="#00D4FF" stroke-width="4" />
+                        <!-- Geometric Rocket -->
+                        <polygon points="92,34 118,86 118,124 66,124 66,86" fill="#1D4ED8" stroke="#F8FAFC" stroke-width="4" />
+                        <polygon points="92,34 110,70 74,70" fill="#00D4FF" stroke="#050B16" stroke-width="3" />
+                        <polygon points="66,102 48,128 66,124" fill="#00D4FF" stroke="#050B16" stroke-width="3" />
+                        <polygon points="118,102 136,128 118,124" fill="#00D4FF" stroke="#050B16" stroke-width="3" />
+                        <circle cx="92" cy="92" r="11" fill="#F8FAFC" stroke="#050B16" stroke-width="3" />
+                        <polygon points="80,126 92,150 104,126" fill="#00D4FF" />
+                    </svg>
                 </div>
             </div>
         </main>
@@ -495,29 +452,19 @@
         let currentZoom = 'fit';
 
         const DEFAULTS = {
-            badge: 'CUE CARD • MC',
-            eyebrow: 'PRODI TEKNIK INFORMATIKA',
+            badge: 'AI ERA!',
             title: 'IF DAY',
             theme: 'TECH-DRIVEN BUSINESS',
-            subtitle: 'Building Adaptive & Innovative Talents in the AI Era',
-            cardBar: 'TAGLINE // IF DAY 2026',
-            body: 'Membangun Talenta Adaptif dan Inovatif melalui Sinergi Teknologi dan Bisnis di Era AI',
-            footLeft: '19 JANUARI • GSG IDE LPKIA',
-            footRight: 'DIVISI PDD • HMIF LPKIA'
+            body: 'Membangun Talenta Adaptif & Inovatif di Era AI'
         };
 
         function getValues() {
             const val = (id, fb) => (document.getElementById(id)?.value || fb).trim() || fb;
             return {
                 badge: val('inBadge', DEFAULTS.badge),
-                eyebrow: val('inEyebrow', DEFAULTS.eyebrow),
                 title: val('inTitle', DEFAULTS.title),
                 theme: val('inTheme', DEFAULTS.theme),
-                subtitle: val('inSubtitle', DEFAULTS.subtitle),
-                cardBar: val('inCardBar', DEFAULTS.cardBar),
-                body: val('inBody', DEFAULTS.body),
-                footLeft: val('inFootLeft', DEFAULTS.footLeft),
-                footRight: val('inFootRight', DEFAULTS.footRight)
+                body: val('inBody', DEFAULTS.body)
             };
         }
 
@@ -539,28 +486,19 @@
         function syncDom() {
             const v = getValues();
             document.getElementById('outBadge').textContent = v.badge;
-            document.getElementById('outEyebrow').textContent = v.eyebrow;
+            document.getElementById('outWatermark').textContent = v.title;
 
             const titleEl = document.getElementById('outTitle');
             titleEl.textContent = v.title;
-            titleEl.style.fontSize = `${fitTextSize(v.title.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1240, 134, 62)}px`;
+            titleEl.style.fontSize = `${fitTextSize(v.title.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1020, 162, 72)}px`;
 
             const themeEl = document.getElementById('outTheme');
             themeEl.textContent = v.theme;
-            themeEl.style.fontSize = `${fitTextSize(v.theme.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1160, 46, 24)}px`;
+            themeEl.style.fontSize = `${fitTextSize(v.theme.toUpperCase(), '900 {FS}px "Montserrat", sans-serif', 1020, 68, 30)}px`;
 
-            const subEl = document.getElementById('outSubtitle');
-            const subHtml = escapeHtml(v.subtitle).replace(/(AI Era)/gi, '<span class="cue-hl-cyan">$1</span>');
-            subEl.innerHTML = subHtml;
-            subEl.style.fontSize = `${fitTextSize(v.subtitle, '800 {FS}px "Montserrat", sans-serif', 1180, 26, 16)}px`;
-
-            document.getElementById('outCardBar').textContent = v.cardBar;
             const bodyEl = document.getElementById('outBody');
-            bodyEl.textContent = v.body;
-            bodyEl.style.fontSize = v.body.length > 130 ? '28px' : (v.body.length > 95 ? '31px' : '34px');
-
-            document.getElementById('outFootLeft').textContent = v.footLeft;
-            document.getElementById('outFootRight').textContent = v.footRight;
+            bodyEl.innerHTML = escapeHtml(v.body).replace(/(Era AI|AI Era)/gi, '<span class="cue-hl-cyan">$1</span>');
+            bodyEl.style.fontSize = `${fitTextSize(v.body.toUpperCase(), '800 {FS}px "Montserrat", sans-serif', 920, 25, 16)}px`;
         }
 
         function setCardMode(mode) {
@@ -609,14 +547,9 @@
 
         function resetDefaults() {
             document.getElementById('inBadge').value = DEFAULTS.badge;
-            document.getElementById('inEyebrow').value = DEFAULTS.eyebrow;
             document.getElementById('inTitle').value = DEFAULTS.title;
             document.getElementById('inTheme').value = DEFAULTS.theme;
-            document.getElementById('inSubtitle').value = DEFAULTS.subtitle;
-            document.getElementById('inCardBar').value = DEFAULTS.cardBar;
             document.getElementById('inBody').value = DEFAULTS.body;
-            document.getElementById('inFootLeft').value = DEFAULTS.footLeft;
-            document.getElementById('inFootRight').value = DEFAULTS.footRight;
             setCardMode('dark');
             syncDom();
         }
@@ -671,42 +604,33 @@
 
         async function renderCueCardDataUrl(format = 'png') {
             if (document.fonts && document.fonts.ready) await document.fonts.ready;
-            const W = 1500, H = 1050, SCALE = 1;
+            const W = 1500, H = 1050;
             const canvas = document.createElement('canvas');
-            canvas.width = W * SCALE;
-            canvas.height = H * SCALE;
+            canvas.width = W;
+            canvas.height = H;
             const ctx = canvas.getContext('2d');
-            ctx.scale(SCALE, SCALE);
             ctx.imageSmoothingEnabled = true;
             ctx.imageSmoothingQuality = 'high';
 
             const isLight = cardMode === 'light';
             const P = isLight
                 ? {
-                    bg: '#F8FAFC', border: '#050B16', grid: 'rgba(148, 163, 184, 0.24)', dot: 'rgba(10, 25, 47, 0.12)',
-                    marqTopBg: '#1D4ED8', marqTopTxt: '#F8FAFC', marqBotBg: '#F8FAFC', marqBotTxt: '#0A192F',
+                    bg: '#F8FAFC', border: '#050B16',
+                    cardBg: '#F8FAFC', cardBorder: '#050B16', cardShd: '#1D4ED8',
+                    wmCol: 'rgba(29, 78, 216, 0.07)',
                     logoBorder: '#050B16', logoShd: '#00D4FF',
-                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#050B16', badgeShd: '#00D4FF',
-                    eyebrowBg: '#F8FAFC', eyebrowTxt: '#0A192F', eyebrowBorder: '#050B16', eyebrowShd: '#00D4FF',
-                    titleTxt: '#0A192F', titleStroke: '#050B16', titleShd: '#00D4FF',
-                    themeBg: '#1D4ED8', themeTxt: '#F8FAFC', themeBorder: '#050B16', themeShd: '#050B16',
-                    subTxt: '#0A192F',
-                    cardBackBg: '#00D4FF', cardBackBorder: '#050B16',
-                    cardBg: '#F8FAFC', cardBorder: '#050B16', cardShd: '#1D4ED8', cardTxt: '#0A192F',
-                    footBg: '#F8FAFC', footBorder: '#050B16', footTxt: '#0A192F'
+                    titleTxt: '#1D4ED8', titleShd: '#00D4FF',
+                    themeTxt: '#0A192F', themeShd: '#00D4FF',
+                    bodyTxt: '#0A192F'
                 }
                 : {
-                    bg: '#0A192F', border: '#F8FAFC', grid: '#112240', dot: 'rgba(0, 212, 255, 0.16)',
-                    marqTopBg: '#1D4ED8', marqTopTxt: '#F8FAFC', marqBotBg: '#00D4FF', marqBotTxt: '#0A192F',
+                    bg: '#0A192F', border: '#F8FAFC',
+                    cardBg: '#112240', cardBorder: '#F8FAFC', cardShd: '#00D4FF',
+                    wmCol: 'rgba(0, 212, 255, 0.06)',
                     logoBorder: '#F8FAFC', logoShd: '#1D4ED8',
-                    badgeBg: '#1D4ED8', badgeTxt: '#F8FAFC', badgeBorder: '#F8FAFC', badgeShd: '#00D4FF',
-                    eyebrowBg: '#112240', eyebrowTxt: '#00D4FF', eyebrowBorder: '#F8FAFC', eyebrowShd: '#1D4ED8',
-                    titleTxt: '#F8FAFC', titleStroke: '#050B16', titleShd: '#1D4ED8',
-                    themeBg: '#1D4ED8', themeTxt: '#F8FAFC', themeBorder: '#F8FAFC', themeShd: '#00D4FF',
-                    subTxt: '#F8FAFC',
-                    cardBackBg: '#1D4ED8', cardBackBorder: '#F8FAFC',
-                    cardBg: '#112240', cardBorder: '#F8FAFC', cardShd: '#00D4FF', cardTxt: '#F8FAFC',
-                    footBg: '#112240', footBorder: '#F8FAFC', footTxt: '#F8FAFC'
+                    titleTxt: '#F8FAFC', titleShd: '#1D4ED8',
+                    themeTxt: '#00D4FF', themeShd: '#1D4ED8',
+                    bodyTxt: '#F8FAFC'
                 };
 
             const v = getValues();
@@ -716,176 +640,228 @@
                 loadImg('assets/logo-lpkia.jpg')
             ]);
 
-            // 1. Solid Background + 4 Corner Plus Marks (Low Opacity)
+            // 1. Solid Background + Corner Tilted Grids & Checkerboards
             ctx.fillStyle = P.bg;
             ctx.fillRect(0, 0, W, H);
-            ctx.save();
-            ctx.strokeStyle = '#94A3B8';
-            ctx.globalAlpha = 0.28;
-            ctx.lineWidth = 3;
-            [[36, 36], [1464, 36], [36, 1014], [1464, 1014]].forEach(([px, py]) => {
-                ctx.beginPath(); ctx.moveTo(px, py - 10); ctx.lineTo(px, py + 10); ctx.moveTo(px - 10, py); ctx.lineTo(px + 10, py); ctx.stroke();
-            });
-            ctx.restore();
+
+            const drawTiltedGrid = (rx, ry, rw, rh) => {
+                ctx.save();
+                ctx.beginPath(); ctx.rect(rx, ry, rw, rh); ctx.clip();
+                ctx.fillStyle = '#1D4ED8';
+                ctx.fillRect(rx, ry, rw, rh);
+                ctx.translate(rx + rw / 2, ry + rh / 2);
+                ctx.rotate((-10 * Math.PI) / 180);
+                ctx.strokeStyle = 'rgba(248, 250, 252, 0.32)';
+                ctx.lineWidth = 1.6;
+                for (let x = -360; x <= 360; x += 36) {
+                    ctx.beginPath(); ctx.moveTo(x, -360); ctx.lineTo(x, 360); ctx.stroke();
+                }
+                for (let y = -360; y <= 360; y += 36) {
+                    ctx.beginPath(); ctx.moveTo(-360, y); ctx.lineTo(360, y); ctx.stroke();
+                }
+                ctx.restore();
+            };
+            drawTiltedGrid(0, 0, 320, 300);
+            drawTiltedGrid(1150, 750, 350, 300);
+
+            const drawCheckerPoly = (pts, colA, colB, angleDeg) => {
+                ctx.save();
+                ctx.beginPath();
+                pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+                ctx.closePath();
+                ctx.clip();
+                const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length;
+                const cy = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+                ctx.translate(cx, cy);
+                ctx.rotate((angleDeg * Math.PI) / 180);
+                const sz = 44;
+                for (let r = -6; r <= 6; r++) {
+                    for (let c = -6; c <= 6; c++) {
+                        ctx.fillStyle = (r + c) % 2 === 0 ? colA : colB;
+                        ctx.fillRect(c * sz, r * sz, sz, sz);
+                    }
+                }
+                ctx.restore();
+                ctx.save();
+                ctx.beginPath();
+                pts.forEach(([px, py], i) => (i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py)));
+                ctx.closePath();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#050B16';
+                ctx.stroke();
+                ctx.restore();
+            };
+            drawCheckerPoly([[1130, 0], [1500, 0], [1500, 340], [1240, 260]], '#1D4ED8', '#F8FAFC', 10);
+            drawCheckerPoly([[0, 710], [260, 790], [360, 1050], [0, 1050]], '#00D4FF', '#F8FAFC', -10);
 
             // Outer 6px Frame
             ctx.lineWidth = 6;
             ctx.strokeStyle = P.border;
             ctx.strokeRect(3, 3, W - 6, H - 6);
 
-            // 2. Top Bar (Logos + Rotated -2deg Badge)
-            const stripX = 72, stripY = 64, stripW = 452, stripH = 74;
-            drawBox(ctx, stripX, stripY, stripW, stripH, { fill: '#F8FAFC', border: 4, borderColor: P.logoBorder });
-            [himaImg, kabImg, lpkiaImg].forEach((img, idx) => {
-                const lx = stripX + 18 + idx * 64;
-                const ly = stripY + 12;
-                drawBox(ctx, lx, ly, 50, 50, { fill: '#FFFFFF', border: 3, borderColor: '#0A192F' });
-                if (img) {
-                    const maxD = 40;
-                    const sc = Math.min(maxD / img.width, maxD / img.height);
-                    const dw = img.width * sc, dh = img.height * sc;
-                    ctx.drawImage(img, lx + (50 - dw) / 2, ly + (50 - dh) / 2, dw, dh);
-                }
-            });
-            ctx.fillStyle = '#0A192F';
-            ctx.fillRect(stripX + 214, stripY + 14, 4, 46);
-            ctx.textAlign = 'left';
-            ctx.textBaseline = 'middle';
-            ctx.font = '900 17px "Montserrat", sans-serif';
-            ctx.fillStyle = '#0A192F';
-            ctx.fillText('HIMA INFORMATIKA', stripX + 230, stripY + 29);
-            ctx.font = '700 12px "Montserrat", sans-serif';
-            ctx.fillStyle = '#1D4ED8';
-            ctx.fillText('IDE LPKIA', stripX + 230, stripY + 49);
+            // 2. Large Center Main Card (1180 x 820)
+            const cardW = 1180, cardH = 820, cardX = (W - cardW) / 2, cardY = (H - cardH) / 2;
+            drawBox(ctx, cardX, cardY, cardW, cardH, { fill: P.cardBg, border: 5, borderColor: P.cardBorder, shadow: 12, shadowColor: P.cardShd });
 
-            ctx.font = '900 20px "Montserrat", sans-serif';
-            const badgeW = Math.max(210, ctx.measureText(v.badge).width + 52);
-            const badgeH = 54;
-            const badgeCX = W - 72 - badgeW / 2;
-            const badgeCY = 96;
+            // Faint Rotated Watermark clipped inside card
             ctx.save();
-            ctx.translate(badgeCX, badgeCY);
-            ctx.rotate((-2 * Math.PI) / 180);
-            drawBox(ctx, -badgeW / 2, -badgeH / 2, badgeW, badgeH, { fill: P.badgeBg, border: 4, borderColor: P.badgeBorder, shadow: 8, shadowColor: P.badgeShd });
-            ctx.fillStyle = P.badgeTxt;
+            ctx.beginPath(); ctx.rect(cardX + 5, cardY + 5, cardW - 10, cardH - 10); ctx.clip();
+            ctx.translate(W / 2, H / 2);
+            ctx.rotate((-12 * Math.PI) / 180);
+            ctx.font = '900 270px "Montserrat", sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(v.badge, 0, 1);
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = P.wmCol;
+            ctx.fillText(v.title.toUpperCase(), 0, 0);
             ctx.restore();
 
-            // 3. Center Hero (Flat Eyebrow + IF DAY + Theme Block + Subtitle)
-            ctx.font = '900 16px "Montserrat", sans-serif';
-            const ebW = ctx.measureText(v.eyebrow).width + 48;
-            const ebH = 38;
-            drawBox(ctx, (W - ebW) / 2, 186, ebW, ebH, { fill: P.eyebrowBg, border: 3, borderColor: P.eyebrowBorder });
-            ctx.fillStyle = P.eyebrowTxt;
-            ctx.textAlign = 'center';
-            ctx.fillText(v.eyebrow, W / 2, 206);
+            // 3. Centered 3 Logos at Top of Card
+            const lSz = 76, lGap = 18, totLW = lSz * 3 + lGap * 2;
+            const startLX = W / 2 - totLW / 2, logoY = cardY + 86;
+            [himaImg, kabImg, lpkiaImg].forEach((img, idx) => {
+                const lx = startLX + idx * (lSz + lGap);
+                drawBox(ctx, lx, logoY, lSz, lSz, { fill: '#FFFFFF', border: 4, borderColor: P.logoBorder, shadow: 5, shadowColor: P.logoShd });
+                if (img) {
+                    const maxD = 58;
+                    const sc = Math.min(maxD / img.width, maxD / img.height);
+                    const dw = img.width * sc, dh = img.height * sc;
+                    ctx.drawImage(img, lx + (lSz - dw) / 2, logoY + (lSz - dh) / 2, dw, dh);
+                }
+            });
 
-            // IF DAY Massive Headline (Stroke + Hard Offset Shadow)
+            // 4. Giant Stacked Title + Theme
             const titleUp = v.title.toUpperCase();
-            const titleFs = fitTextSize(titleUp, '900 {FS}px "Montserrat", sans-serif', 1240, 138, 62);
+            const titleFs = fitTextSize(titleUp, '900 {FS}px "Montserrat", sans-serif', 1020, 162, 72);
+            const titleY = cardY + 296;
             ctx.save();
             ctx.font = `900 ${titleFs}px "Montserrat", sans-serif`;
             ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
             ctx.lineJoin = 'miter';
             ctx.fillStyle = P.titleShd;
-            ctx.fillText(titleUp, W / 2 + 10, 316 + 10);
+            ctx.fillText(titleUp, W / 2 + 10, titleY + 10);
             ctx.lineWidth = 8;
-            ctx.strokeStyle = P.titleStroke;
-            ctx.strokeText(titleUp, W / 2, 316);
+            ctx.strokeStyle = '#050B16';
+            ctx.strokeText(titleUp, W / 2, titleY);
             ctx.fillStyle = P.titleTxt;
-            ctx.fillText(titleUp, W / 2, 316);
+            ctx.fillText(titleUp, W / 2, titleY);
             ctx.restore();
 
-            // TECH-DRIVEN BUSINESS Block
             const themeUp = v.theme.toUpperCase();
-            const themeFs = fitTextSize(themeUp, '900 {FS}px "Montserrat", sans-serif', 1160, 46, 24);
+            const themeFs = fitTextSize(themeUp, '900 {FS}px "Montserrat", sans-serif', 1020, 68, 30);
+            const themeY = cardY + 422;
+            ctx.save();
             ctx.font = `900 ${themeFs}px "Montserrat", sans-serif`;
-            const thW = Math.min(1220, ctx.measureText(themeUp).width + 86);
-            const thH = 84;
-            const thX = (W - thW) / 2;
-            const thY = 408;
-            drawBox(ctx, thX, thY, thW, thH, { fill: P.themeBg, border: 5, borderColor: P.themeBorder, shadow: 10, shadowColor: P.themeShd });
-            ctx.fillStyle = P.themeTxt;
             ctx.textAlign = 'center';
-            ctx.fillText(themeUp, W / 2, thY + thH / 2 + 2);
+            ctx.textBaseline = 'middle';
+            ctx.lineJoin = 'miter';
+            ctx.fillStyle = P.themeShd;
+            ctx.fillText(themeUp, W / 2 + 7, themeY + 7);
+            ctx.lineWidth = isLight ? 4 : 6;
+            ctx.strokeStyle = '#050B16';
+            ctx.strokeText(themeUp, W / 2, themeY);
+            ctx.fillStyle = P.themeTxt;
+            ctx.fillText(themeUp, W / 2, themeY);
+            ctx.restore();
 
-            // Subtitle with solid Cyan "AI Era" highlight block
-            const subFs = fitTextSize(v.subtitle, '800 {FS}px "Montserrat", sans-serif', 1180, 26, 16);
-            ctx.font = `800 ${subFs}px "Montserrat", sans-serif`;
-            const mAi = v.subtitle.match(/^(.*?)(AI Era)(.*)$/i);
+            // 5. Tagline Below Headline (with Cyan highlight on Era AI / AI Era)
+            const bodyUp = v.body.toUpperCase();
+            const bodyFs = fitTextSize(bodyUp, '800 {FS}px "Montserrat", sans-serif', 920, 25, 16);
+            const bodyY = cardY + 528;
+            ctx.font = `800 ${bodyFs}px "Montserrat", sans-serif`;
+            ctx.textBaseline = 'middle';
+            const mAi = bodyUp.match(/^(.*?)(ERA AI|AI ERA)(.*)$/);
             if (mAi) {
                 const pre = mAi[1], hl = mAi[2], post = mAi[3];
                 const wPre = ctx.measureText(pre).width;
-                const wHl = ctx.measureText(hl).width + 24;
+                const wHl = ctx.measureText(hl).width + 20;
                 const wPost = ctx.measureText(post).width;
                 const totW = wPre + wHl + wPost;
                 let sx = W / 2 - totW / 2;
-                const sy = 542;
                 ctx.textAlign = 'left';
-                ctx.fillStyle = P.subTxt;
-                ctx.fillText(pre, sx, sy);
+                ctx.fillStyle = P.bodyTxt;
+                ctx.fillText(pre, sx, bodyY);
                 sx += wPre;
-                drawBox(ctx, sx, sy - subFs * 0.72, wHl, subFs * 1.44, { fill: '#00D4FF', border: 3, borderColor: '#0A192F' });
+                drawBox(ctx, sx, bodyY - bodyFs * 0.72, wHl, bodyFs * 1.44, { fill: '#00D4FF', border: 3, borderColor: '#050B16' });
                 ctx.fillStyle = '#0A192F';
-                ctx.fillText(hl, sx + 12, sy);
+                ctx.fillText(hl, sx + 10, bodyY);
                 sx += wHl;
-                ctx.fillStyle = P.subTxt;
-                ctx.fillText(post, sx, sy);
+                ctx.fillStyle = P.bodyTxt;
+                ctx.fillText(post, sx, bodyY);
                 ctx.textAlign = 'center';
             } else {
-                ctx.fillStyle = P.subTxt;
-                ctx.fillText(v.subtitle, W / 2, 542);
+                ctx.textAlign = 'center';
+                ctx.fillStyle = P.bodyTxt;
+                ctx.fillText(bodyUp, W / 2, bodyY);
             }
 
-            // 4. Single-Layer Content Card (1 Border + 1 Hard Shadow 10px)
-            const cardW = 1120, cardX = (W - cardW) / 2, cardY = 626;
-            const bodyFs = v.body.length > 130 ? 28 : (v.body.length > 95 ? 31 : 34);
-            ctx.font = `700 ${bodyFs}px "Inter", sans-serif`;
-            const bodyLines = wrapCanvasLines(ctx, v.body, cardW - 96).slice(0, 3);
-            const lineH = Math.round(bodyFs * 1.38);
-            const barH = 44;
-            const bodyH = Math.max(122, bodyLines.length * lineH + 56);
-            const cardH = barH + bodyH;
-
-            drawBox(ctx, cardX, cardY, cardW, cardH, { fill: P.cardBg, border: 5, borderColor: P.cardBorder, shadow: 10, shadowColor: P.cardShd });
-            drawBox(ctx, cardX + 2, cardY + 2, cardW - 4, barH, { fill: '#0A192F' });
-            ctx.fillStyle = P.cardBorder;
-            ctx.fillRect(cardX, cardY + barH, cardW, 4);
-            [['#00D4FF', 22], ['#1D4ED8', 48], ['#F8FAFC', 74]].forEach(([col, dx]) => {
-                drawBox(ctx, cardX + dx, cardY + 14, 16, 16, { fill: col, border: col === '#F8FAFC' ? 0 : 2, borderColor: '#F8FAFC' });
-            });
-            ctx.textAlign = 'right';
-            ctx.font = '800 13px "Montserrat", sans-serif';
-            ctx.fillStyle = '#00D4FF';
-            ctx.fillText(v.cardBar.toUpperCase(), cardX + cardW - 22, cardY + barH / 2 + 1);
-
-            ctx.textAlign = 'center';
-            ctx.font = `700 ${bodyFs}px "Inter", sans-serif`;
-            ctx.fillStyle = P.cardTxt;
-            const textStartY = cardY + barH + (bodyH - bodyLines.length * lineH) / 2 + lineH / 2;
-            bodyLines.forEach((ln, idx) => {
-                ctx.fillText(ln, W / 2, textStartY + idx * lineH);
-            });
-
-            // 5. Flat Footer with Thin Top Line (No Borders / Boxes)
-            const footLineY = H - 64 - 30;
+            // 6. 4 Die-Cut Corner Tech/AI Stickers
+            // Top-Left: Terminal </>
             ctx.save();
-            ctx.strokeStyle = isLight ? '#0A192F' : '#94A3B8';
-            ctx.globalAlpha = isLight ? 0.35 : 0.45;
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(cardX, footLineY);
-            ctx.lineTo(cardX + cardW, footLineY);
-            ctx.stroke();
+            ctx.translate(46 + 95, 92 + 80);
+            ctx.rotate((-8 * Math.PI) / 180);
+            ctx.translate(-95, -80);
+            drawBox(ctx, 12, 12, 166, 130, { fill: '#F8FAFC', border: 5, borderColor: '#050B16' });
+            drawBox(ctx, 20, 20, 150, 114, { fill: '#0A192F', border: 3, borderColor: '#050B16' });
+            ctx.fillStyle = '#1D4ED8'; ctx.fillRect(20, 20, 150, 28);
+            ctx.fillStyle = '#00D4FF'; ctx.fillRect(30, 28, 12, 12);
+            ctx.fillStyle = '#F8FAFC'; ctx.fillRect(48, 28, 12, 12);
+            ctx.font = '900 44px "Montserrat", sans-serif';
+            ctx.fillStyle = '#00D4FF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('</>', 95, 94);
             ctx.restore();
 
-            ctx.font = '800 16px "Montserrat", sans-serif';
-            ctx.fillStyle = isLight ? '#0A192F' : '#94A3B8';
-            ctx.textAlign = 'left';
-            ctx.fillText(v.footLeft.toUpperCase(), cardX, footLineY + 24);
-            ctx.textAlign = 'right';
-            ctx.fillText(v.footRight.toUpperCase(), cardX + cardW, footLineY + 24);
+            // Top-Right: "AI ERA!" Burst Sticker
+            ctx.font = '900 40px "Montserrat", sans-serif';
+            const stW = Math.max(170, ctx.measureText(v.badge.toUpperCase()).width + 56);
+            const stH = 72;
+            ctx.save();
+            ctx.translate(W - 42 - stW / 2, 58 + stH / 2);
+            ctx.rotate((11 * Math.PI) / 180);
+            drawBox(ctx, -stW / 2, -stH / 2, stW, stH, { fill: '#00D4FF', border: 5, borderColor: '#050B16', shadow: 8, shadowColor: '#F8FAFC' });
+            ctx.fillStyle = '#0A192F'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(v.badge.toUpperCase(), 0, 2);
+            ctx.restore();
+
+            // Bottom-Left: AI CPU Chip
+            ctx.save();
+            ctx.translate(58 + 92.5, H - 56 - 92.5);
+            ctx.rotate((8 * Math.PI) / 180);
+            ctx.translate(-92.5, -92.5);
+            drawBox(ctx, 20, 20, 145, 145, { fill: '#F8FAFC', border: 5, borderColor: '#050B16' });
+            [[54,8,14,22],[86,8,14,22],[118,8,14,22],[54,155,14,22],[86,155,14,22],[118,155,14,22],
+             [8,54,22,14],[8,86,22,14],[8,118,22,14],[155,54,22,14],[155,86,22,14],[155,118,22,14]].forEach(([px,py,pw,ph]) => {
+                drawBox(ctx, px, py, pw, ph, { fill: '#00D4FF', border: 3, borderColor: '#050B16' });
+            });
+            drawBox(ctx, 34, 34, 117, 117, { fill: '#0A192F', border: 4, borderColor: '#050B16' });
+            drawBox(ctx, 52, 52, 81, 81, { fill: '#1D4ED8', border: 4, borderColor: '#00D4FF' });
+            ctx.font = '900 38px "Montserrat", sans-serif';
+            ctx.fillStyle = '#F8FAFC'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText('AI', 92.5, 96);
+            ctx.restore();
+
+            // Bottom-Right: Tech Rocket Badge
+            ctx.save();
+            ctx.translate(W - 54 - 92.5, H - 52 - 92.5);
+            ctx.rotate((-8 * Math.PI) / 180);
+            ctx.translate(-92.5, -92.5);
+            ctx.beginPath(); ctx.arc(92, 92, 76, 0, Math.PI * 2);
+            ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#050B16'; ctx.stroke();
+            ctx.beginPath(); ctx.arc(92, 92, 62, 0, Math.PI * 2);
+            ctx.fillStyle = '#0A192F'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#00D4FF'; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(92,34); ctx.lineTo(118,86); ctx.lineTo(118,124); ctx.lineTo(66,124); ctx.lineTo(66,86); ctx.closePath();
+            ctx.fillStyle = '#1D4ED8'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = '#F8FAFC'; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(92,34); ctx.lineTo(110,70); ctx.lineTo(74,70); ctx.closePath();
+            ctx.fillStyle = '#00D4FF'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#050B16'; ctx.stroke();
+            [[[66,102],[48,128],[66,124]], [[118,102],[136,128],[118,124]]].forEach((pts) => {
+                ctx.beginPath(); pts.forEach(([px,py],i)=>i===0?ctx.moveTo(px,py):ctx.lineTo(px,py)); ctx.closePath();
+                ctx.fillStyle = '#00D4FF'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#050B16'; ctx.stroke();
+            });
+            ctx.beginPath(); ctx.arc(92, 92, 11, 0, Math.PI * 2);
+            ctx.fillStyle = '#F8FAFC'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#050B16'; ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(80,126); ctx.lineTo(92,150); ctx.lineTo(104,126); ctx.closePath();
+            ctx.fillStyle = '#00D4FF'; ctx.fill();
+            ctx.restore();
 
             return canvas.toDataURL(format === 'jpeg' ? 'image/jpeg' : 'image/png', 0.96);
         }
